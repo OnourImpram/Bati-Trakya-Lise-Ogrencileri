@@ -1,0 +1,46 @@
+name: Proje, fikir veya soru
+description: Bir çalışmanı anlat veya bir sonraki adım için yardım iste.
+title: "[Atölye] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Gönderdiğinde metnin ve hesabın herkese görünür.** Öğretmenin aracılığıyla adını belirtmeden katkı sunabilirsin. Başlıkta ve metinde kişisel bilgi paylaşma. Dosya, fotoğraf veya kayıt ekleme.
+  - type: dropdown
+    id: tur
+    attributes:
+      label: Ne paylaşmak istiyorsun?
+      options:
+        - Bir soru
+        - Bir fikir
+        - İlk deneme
+        - Geliştirdiğim bir proje
+    validations:
+      required: true
+  - type: textarea
+    id: taslak
+    attributes:
+      label: Çalışmanı anlat
+      description: Taslak aracındaki metni buraya yapıştırabilirsin. Hangi noktada yardıma ihtiyacın var?
+      placeholder: Neyi merak ettim? Neyi denedim? Ne değişti? Hâlâ neyi bilmiyorum?
+    validations:
+      required: true
+  - type: dropdown
+    id: sergi
+    attributes:
+      label: Metnin ayrıca proje sergisinde yer alabilir mi?
+      description: Bu seçim GitHub gönderisinin herkese açık olmasını değiştirmez.
+      options:
+        - Hayır, yalnızca bu gönderide kalsın
+        - Evet, kişisel bilgi içermeyen kendi metnim sergide gösterilebilir
+    validations:
+      required: true
+  - type: checkboxes
+    id: kontrol
+    attributes:
+      label: Son kontrol
+      options:
+        - label: Başlıkta ve metinde kişisel bilgi yok. Yalnızca paylaşma hakkım olan içeriği ekledim.
+          required: true
+        - label: Gönderimin ve hesabın herkese açık olacağını biliyorum. Gerekli izinleri kontrol ettim.
+          required: true
