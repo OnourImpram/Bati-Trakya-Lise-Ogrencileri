@@ -14,7 +14,7 @@ Bir fotoğrafın hikâyesini araştırdın, bir oyun yaptın ya da bir fikri den
 
 **Bir bina, iki zaman** · Bir binanın bugün ne işe yaradığını öğren. İlk yapıldığında ne amaçla kullanıldığını ayrı bir kaynaktan araştır. Hangisini henüz doğrulayamadın?
 
-**Altmış saniyelik yayın** · Bir duyuruyu kısa bir radyo metnine dönüştür. Kaynağın söylemediği bir ayrıntıyı çıkar. Ses kaydı paylaşmadan ilk cümlenin nasıl değiştiğini anlat.
+**Sınıf panosu** · Bir etkinlik duyurusunu iki cümleye indir. Kesinleşen bilgiyi öneriden ayır. Hangi kelimeyi neden değiştirdiğini anlat.
 
 **Küçük bir yazılım** · Soruya hemen cevap vermeyen, önce bir ipucu açan bir sayfa hazırla. Boş girişle ve ikinci denemede ne olduğunu anlat.
 
