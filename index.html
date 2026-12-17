@@ -1,36 +1,32 @@
 <!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-<title>Batı Trakya Lise Öğrencileri • Proje sergisi</title>
-<style>
-*{box-sizing:border-box}body{--ink:#201729;--accent:#972347;--lilac:#ede8fa;margin:auto;max-width:1220px;padding:24px 5vw 64px;color:var(--ink);font:20px/1.45 Corbel,"Trebuchet MS",sans-serif} @supports(color:oklch(50% 0 0)){body{--ink:oklch(23% .037 310);--accent:oklch(46% .16 6);--lilac:oklch(94% .027 310)}}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding-bottom:17px;border-bottom:2px solid}a,b{color:var(--accent)}a{font-weight:bold;text-underline-offset:4px}a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:4px solid #de7730;outline-offset:4px}h1,h2{font-family:Constantia,Cambria,serif;font-weight:400;line-height:1.05;letter-spacing:-.035em}h1{font-size:clamp(46px,5.2vw,78px);margin:35px 0 14px}h2{font-size:clamp(34px,3.5vw,53px);margin:10px 0 16px}p{margin:12px 0}nav{justify-content:start;margin:24px 0 12px;gap:6px}button{background:white;color:var(--ink);border:1px solid currentColor;font:inherit;cursor:pointer;padding:10px 15px;min-height:46px;font-weight:700}button[aria-pressed=true],button.action{background:var(--ink);color:white;border-color:var(--ink)}button:disabled{opacity:.5;cursor:default}article{background:var(--lilac);padding:clamp(20px,3vw,40px);display:grid;grid-template-columns:minmax(210px,.85fr) 1.6fr;gap:5%;align-items:center}svg{width:100%;max-height:245px}small{font-size:16px;font-weight:700;color:var(--accent);letter-spacing:.055em}section{padding:40px 0 26px}label{font-weight:bold}textarea{display:block;width:100%;min-height:105px;padding:10px;color:var(--ink);background:#fff;font:inherit;margin:7px 0 16px;border:1px solid #7c7281;resize:vertical}input{width:20px;height:20px;vertical-align:middle}#fields{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}.row{margin:20px 0}.row button{flex:auto}footer{border-top:2px solid;padding-top:16px}#status{font-weight:bold;color:var(--accent)}#preview{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--lilac);padding:18px}#start{padding-top:4px}
-@media(max-width:720px){body{font-size:18px;padding:18px 5vw 55px}article,#fields{display:block}svg{height:124px;margin-bottom:8px}nav button{flex:auto;padding:10px 7px}header{font-size:16px}article p:last-child{margin-bottom:0}}
-</style>
-</head>
-<body>
-<header><strong>Batı Trakya Lise Öğrencileri</strong><a href="#draft">Taslağımı yaz</a></header>
-<main>
-<h1>İlk denemeler sergisi</h1>
-<p>Üç örnekten birini incele. Sonra kendi fikrini dört cümleyle anlat.</p>
-<nav aria-label="Örnek projeler">
-<button aria-pressed="true">01 &nbsp; Tarih</button><button aria-pressed="false">02 &nbsp; Pano</button><button aria-pressed="false">03 &nbsp; Yazılım</button>
-</nav>
-<article aria-live="polite">
-<svg aria-hidden="true" viewBox="0 0 300 210" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round">
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'unsafe-inline'; style-src 'self' file:; form-action 'none'; base-uri 'none'">
+<meta name="description" content="Batı Trakya lise öğrencileri için yapay zekâ atölyesi, proje sergisi ve sınıftan gelen sorular.">
+<link rel="stylesheet" href="./atolye.css">
+<title>Yapay Zekâ Pusulası | Batı Trakya Lise Atölyesi</title></head><body><a class="skip" href="#icerik">İçeriğe geç</a>
+<header class="bar wrap"><a class="brand" href="./index.html"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 14L14 4M5 4H14V13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Batı Trakya<br><strong>Lise Atölyesi</strong></span></a>
+<nav aria-label="Ana menü"><a href="./index.html#sergi">Sergi</a><a href="./index.html#draft">Taslak yaz</a><a class="nav-highlight" href="./sorular.html">Sınıftan sorular</a></nav></header>
+<main id="icerik" class="wrap">
+<section class="hero" aria-labelledby="ana-baslik">
+<div class="hero-copy"><p class="eyebrow">18 ARALIK 2026 / GÜMÜLCİNE</p><h1 id="ana-baslik">İyi bir iş,<br>bir soruyla başlar.</h1><p>Batı Trakya lise atölyesine hoş geldin. Çevrende merak ettiğin bir şeyi seç, yapay zekâdan yardım iste, sonra söyleneni kendin kontrol et.</p>
+<div class="actions"><a class="primary" href="#sergi">İlk denemeleri gör</a><a class="secondary" href="./sorular.html">Hezarfen’e gelen sorular →</a></div></div>
+<figure class="cover"><img src="./assets/bt-vistonida.webp" alt="Vistonida Gölü, Aziz Nikolaos Manastırı ve arka planda Porto Lagos" width="1600" height="1200" fetchpriority="high"><figcaption><span>Vistonida Gölü · Porto Lagos</span><small><a href="https://commons.wikimedia.org/wiki/File:01_El_llac_Vistonida_i_el_monestir_de_Sant_Nicolau,_amb_Porto_Lagos_al_fons.jpg">Enric</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption></figure>
+</section>
+<section class="section" id="sergi"><div class="intro"><p class="eyebrow">01 / SERGİ</p><h2>İlk denemeler</h2><p>Üç örnekten birini seç. En alttaki soruyu sen olsan nasıl yanıtlardın?</p></div>
+<div class="samples" role="group" aria-label="Örnek projeler"><button type="button" aria-pressed="true">01 · Tarih</button><button type="button" aria-pressed="false">02 · Pano</button><button type="button" aria-pressed="false">03 · Yazılım</button></div>
+<article class="sample" aria-live="polite">
+<svg id="sample-art" aria-hidden="true" viewBox="0 0 300 210" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round">
 <g><path d="M27 174V63L151 13l122 50v111z" fill="#fff"/><path d="M18 64h264M16 176h268M9 190h282M130 175v-49a20 20 0 1140 0v49" fill="#cb5772"/><circle cx="150" cy="41" r="11" fill="#cb5772"/><path d="M53 82h32v27H53zM53 125h32v27H53zM215 82h32v27h-32zM215 125h32v27h-32z" fill="#b1a0ec"/></g>
-<g style="display:none"><path d="M57 67L24 12M47 189h25M228 189h25"/><rect x="20" y="49" width="260" height="130" rx="15" fill="#cb5772"/><circle cx="97" cy="115" r="45" fill="#fff"/><path d="M74 96h46M69 115h56M74 134h46M167 78h85v21h-85z" fill="#b1a0ec"/><circle cx="184" cy="136" r="16" fill="#fff"/><circle cx="232" cy="136" r="16" fill="#fff"/></g>
-<g style="display:none"><rect x="24" y="23" width="252" height="165" rx="11" fill="#fff"/><path d="M24 60h252M43 43h10M63 43h10M83 43h10M108 90l-37 31 37 31M192 90l37 31-37 31" stroke-width="8"/><path d="M165 82l-30 78" stroke="#972347" stroke-width="11"/></g>
+<g class="art-hidden"><path d="M57 67L24 12M47 189h25M228 189h25"/><rect x="20" y="49" width="260" height="130" rx="15" fill="#cb5772"/><circle cx="97" cy="115" r="45" fill="#fff"/><path d="M74 96h46M69 115h56M74 134h46M167 78h85v21h-85z" fill="#b1a0ec"/><circle cx="184" cy="136" r="16" fill="#fff"/><circle cx="232" cy="136" r="16" fill="#fff"/></g>
+<g class="art-hidden"><rect x="24" y="23" width="252" height="165" rx="11" fill="#fff"/><path d="M24 60h252M43 43h10M63 43h10M83 43h10M108 90l-37 31 37 31M192 90l37 31-37 31" stroke-width="8"/><path d="M165 82l-30 78" stroke="#972347" stroke-width="11"/></g>
 </svg>
 <div><small id="category">ATÖLYE ÖRNEĞİ 01</small><h2 id="title">Bir bina, iki zaman</h2>
 <p id="example">Bir binanın bugünkü işlevini öğrendim. İlk yapıldığında ne için kullanıldığını ayrı bir soruyla araştırdım. İki yanıtın dayandığı belgeleri karşılaştıracağım.</p>
 <b id="question">İlk işlevini hangi belge doğrular?</b></div>
-</article>
-<section id="draft">
-<h2>Benim projem</h2>
-<p>Ad, okul, iletişim bilgisi, kullanıcı adı veya özel konum yazma. Taslağın bu sayfada kalır. Sekmeyi kapatmadan önce metnini indir.</p>
+</article></section>
+<section class="section draft" id="draft">
+<p class="eyebrow">02 / ATÖLYE</p><h2>Benim projem</h2>
+<p>Ad, okul, iletişim bilgisi, kullanıcı adı veya özel konum yazma. Yazdıkların bu sekmeden dışarı gitmez ve otomatik kaydedilmez. Sekmeyi kapatmadan önce metnini indir.</p>
 <div id="fields">
 <label>Neyi merak ettim?<textarea maxlength="600" placeholder="Aklımdaki soru…"></textarea></label>
 <label>Neyi denedim?<textarea maxlength="600" placeholder="Varsa yapay zekâdan aldığım yardım…"></textarea></label>
@@ -41,24 +37,19 @@
 <div class="row"><button id="show">Metnimi gör</button><button id="save" class="action">Taslağı indir</button></div>
 <p role="status" id="status"></p>
 </section>
-</main>
-<footer>
-<h2>Paylaşmak istersem?</h2>
-<p>Özellikle 18 yaşından küçüksen öğretmeninden yardım iste. Seni tanıtabilecek ayrıntıları birlikte çıkarın. Öğretmenin taslağını kendi hesabından öğrenci adı vermeden iletebilir. Çalışmanı yalnızca sınıfta tutabilirsin.</p>
-<p><b>GitHub’a gönderdiğin anda metin ve hesabın herkese görünür.</b> Sergi seçimini yönetici daha sonra yapar. Dosya, fotoğraf ya da ses ekleme. Yalnızca sana ait içeriği paylaş.</p>
-<p>Hesap ve izin koşulların uygunsa <a href="https://github.com/OnourImpram/Bati-Trakya-Lise-Ogrencileri/issues/new?template=proje.yml" target="_blank" rel="noopener noreferrer">GitHub formunu aç</a>. Metnini kendin ekleyip son kez gözden geçir. Bu araç otomatik gönderim yapmaz.</p>
-</footer>
-<script>
+<section class="section" id="yerler"><p class="eyebrow">03 / BURADAN BAK</p><h2>İki yer, iki yeni soru</h2><p>Bir fotoğrafta neyi görebilirsin? Neyi öğrenmek için başka bir kaynak gerekir?</p><div class="places"><figure class="place"><img src="./assets/bt-gumulcine.webp" width="1204" height="802" alt="Gümülcine’de Yeni Cami’nin minaresi ve taş saat kulesi" loading="lazy"><figcaption><strong>Gümülcine</strong><span>Yeni Cami ve Saat Kulesi</span><small><a href="https://commons.wikimedia.org/wiki/File:20090423_Komotini_Greece_Yeni_mosque_clocktower.jpg">Ggia</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption></figure><figure class="place"><img src="./assets/bt-iskece.webp" width="400" height="270" alt="İskeçe’nin eski şehir mahallesinin evleri" loading="lazy"><figcaption><strong>İskeçe</strong><span>Eski şehir</span><small><a href="https://commons.wikimedia.org/wiki/File:Old_Town_of_Xanthi.jpg">İskeçe Belediyesi (Δήμος Ξάνθης)</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></small></figcaption></figure></div><p class="credit-note">Fotoğraflar Wikimedia Commons’tan. Web için yeniden boyutlandırılıp WebP biçimine dönüştürüldü; kendi lisansları geçerlidir.</p></section>
+<section class="section share"><div><p class="eyebrow">04 / İSTERSEN PAYLAŞ</p><h2>Taslağın sende kalsın.</h2><p>İstersen yalnızca sınıfta göster. GitHub’da paylaşmak istiyorsan önce öğretmeninle gözden geçir. GitHub’a gönderince metnin ve hesabın herkese açık olur. İsim, okul, iletişim bilgisi, fotoğraf veya ses paylaşma.</p></div><a class="secondary" href="https://github.com/OnourImpram/Bati-Trakya-Lise-Ogrencileri/issues/new?template=proje.yml">GitHub proje formu ↗</a></section>
+</main><footer class="wrap footer"><p><strong>Yapay Zekâ Pusulası</strong><br>Batı Trakya’dan Geleceğe</p><p>18 Aralık 2026 · Gümülcine<br><a href="https://github.com/OnourImpram/Bati-Trakya-Lise-Ogrencileri">Projenin GitHub deposu</a></p></footer><script>
 "use strict";
 const samples = [
  [document.querySelector("#title").textContent,document.querySelector("#example").textContent,document.querySelector("#question").textContent],
  ["Sınıf panosu","Bir etkinlik duyurusunu kısalttım. İki notu karşılaştırınca öneri aşamasındaki bir tarihi kesinmiş gibi söylediğimi fark ettim. İlk cümleyi değiştirdim.","Okuyanın yanlış anlayabileceği bir yer kaldı mı?"],
  ["Önce bir ipucu","Soruya hemen cevap vermeyen bir sayfa yaptım. İlk denemede yeni soruya geçince eski ipucu ekranda kalıyordu. Her değişimde ipucunu gizledim.","Bir önceki soruya dönünce ne olmalı?"]
 ];
-const buttons = document.querySelectorAll("nav button");
+const buttons = document.querySelectorAll(".samples button");
 buttons.forEach((button,i)=>button.addEventListener("click",()=>{
  buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
- document.querySelectorAll("svg g").forEach((g,j)=>g.style.display=i===j?"":"none");
+ document.querySelectorAll("#sample-art g").forEach((g,j)=>g.classList.toggle("art-hidden",i!==j));
  document.querySelector("#category").textContent="ATÖLYE ÖRNEĞİ 0"+(i+1);
  ["title","example","question"].forEach((key,j)=>document.getElementById(key).textContent=samples[i][j]);
 }));
@@ -84,6 +75,4 @@ document.querySelector("#save").addEventListener("click",()=>{
  setTimeout(()=>URL.revokeObjectURL(url),3000);
  statusText.textContent="İndirme isteği hazır. Dosyayı göremiyorsan üstteki metni seçip kopyala.";
 });
-</script>
-</body>
-</html>
+</script></body></html>
