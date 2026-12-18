@@ -125,6 +125,128 @@
     const a=[-7.42,5.02,-1.68],b=[-6.73,5.02,-1.68],c=[-6.73,5.02,-.99],d=[-7.42,5.02,-.99], v=[a,b,c,d];
     tri(v[i],v[(i+1)%4],[-7.075,5.52,-1.335],tile,2);
   }
+
+  // Courtyard follows the shared photograph: stone path, low retaining walls and trees.
+  // These are interpreted features rather than surveyed landscaping coordinates.
+  function tube(a,b,r1,r2,col,N=10,mat=0){
+    const d=unit(sub(b,a)), u=unit(cross(Math.abs(d[1])>.90?[0,0,1]:[0,1,0],d)), v=cross(d,u);
+    const turn=(p,r,i)=>p.map((val,j)=>val+r*(u[j]*Math.cos(i*2*pi/N)+v[j]*Math.sin(i*2*pi/N)));
+    for(let i=0;i<N;i++){
+      const A=turn(a,r1,i),B=turn(a,r1,i+1),C=turn(b,r2,i+1),D=turn(b,r2,i);
+      quad(B,A,D,C,col,mat); if(r1>.001)tri(a,A,B,col,mat); if(r2>.001)tri(b,C,D,col,mat);
+    }
+  }
+  function cloud(x,y,z,rx,ry,rz,col,N=10,L=5){
+    const pt=(i,j)=>{const a=i*2*pi/N,b=-pi/2+j*pi/L;return [x+rx*Math.cos(a)*Math.cos(b),y+ry*Math.sin(b),z+rz*Math.sin(a)*Math.cos(b)];};
+    for(let j=0;j<L;j++)for(let i=0;i<N;i++){
+      const k=1+.14*Math.sin(5*i+9*j);
+      quad(pt(i+1,j),pt(i,j),pt(i,j+1),pt(i+1,j+1),col.map(v=>v*k));
+    }
+  }
+  const civil=[],atmosphere=[],scene=[], earth=[.56,.51,.37], gray=[.60,.58,.49], wood=[.36,.25,.16];
+  dest=atmosphere;
+  box(-10.4,-.39,3.79,10.4,-.23,13.65,earth,3);
+  box(-10.4,-.39,-6.75,10.4,-.23,3.79,[.61,.58,.48],3);
+  const seed=(i,j)=>.5+.5*Math.sin(i*24.316+j*11.39);
+  function pathX(z){return .13*Math.sin(z*.55)+(z-4)*.18;}
+  for(let j=0;j<27;j++){
+    const z=3.84+j*.36, w=.94+.044*j;
+    for(let i=0;i<7;i++){
+      const l=pathX(z)-w+2*w*i/7, a=l+.056*seed(i,j), b=l+2*w/7-.032, y=-.216+.039*seed(j,i);
+      box(a,-.24,z+.043*seed(j+3,i),b,y,z+.33,[.49+.17*seed(i,j+8),.47+.15*seed(i,j+8),.41+.13*seed(i,j+8)],3);
+    }
+  }
+  for(const k of [-1,1])for(let i=0;i<15;i++){
+    const z=4.3+i*.60,w=1.13+.078*i,x=pathX(z)+k*w;
+    box(x-.18,-.24,z,x+.18,-.02+.099*seed(i,k),z+.58,gray,1);
+    box(x-.20,-.01,z,x+.20,.04+.050*seed(i+4,k),z+.57,gray);
+  }
+  for(let i=0;i<91;i++){
+    const x=-10.1+i%15*1.42+seed(i,1)*.56,z=4.2+Math.floor(i/15)*1.4+seed(i,3)*.6;
+    if(Math.abs(x-pathX(z))<1.6)continue;
+    const v=seed(i,42),a=.12+v*.12;
+    quad([x,-.222,z],[x+a,-.222,z+.05],[x+a*1.8,-.222,z+.15],[x-.05,-.222,z+.14],[.50+v*.16,.46+v*.12,.28+v*.10]);
+  }
+  function tree(x,z,h,col,broad=false){
+    const trunk=[x+.12,h*.73,z+.12];
+    tube([x,-.22,z],trunk,broad?.29:.15,.072,wood,8);
+    for(let i=0;i<5;i++){
+      const angle=i*2*pi/5, length=h*.22;
+      const a=[x+length*Math.cos(angle),h*(.76+seed(i,1)*.13),z+length*Math.sin(angle)];
+      tube([x+.08,h*.44,z+.08],a,broad?.09:.052,.024,wood,7);
+      cloud(a[0],a[1]+.16,a[2],h*(broad?.23:.18),h*.20,h*.185,col.map(v=>v*(.90+.18*seed(i,8))),9,5);
+    }
+    cloud(x,h*.91,z,h*.22,h*.19,h*.23,col);
+  }
+  tree(-7.85,9.25,4.82,[.28,.34,.22],true);
+  tree(7.7,7.25,3.85,[.37,.42,.27]);
+  tree(8.95,10.47,2.71,[.43,.47,.33]);
+  dest=civil;
+  // The lamp is visible in the contemporary courtyard photograph, not in the historical scene.
+  tube([2.80,-.09,8.67],[2.80,2.11,8.67],.055,.045,dark,9);
+  cloud(2.8,2.17,8.67,.22,.20,.22,[.79,.79,.70],12,6);
+  dest=scene;
+  const hearth=[.41,.33,.26], copper=[.41,.25,.14], soup=[.77,.54,.25], ash=[.27,.23,.19];
+  box(-6.9,-.002,-1.41,-5.07,.29,.12,hearth,1);
+  const kx=-5.96,kz=-.68;
+  tube([kx,.33,kz],[kx,.47,kz],.34,.52,copper,18);
+  tube([kx,.47,kz],[kx,.86,kz],.52,.62,copper,18);
+  tube([kx,.87,kz],[kx,.90,kz],.558,.548,soup,22);
+  // Open rim: annular lip and handles. The soup and the vapor are separate 3D objects.
+  for(let i=0;i<24;i++){
+    const a=i*2*pi/24,b=(i+1)*2*pi/24, p=(t,r)=>[kx+Math.cos(t)*r,.915,kz+Math.sin(t)*r];
+    quad(p(a,.61),p(b,.61),p(b,.54),p(a,.54),[.56,.34,.18]);
+  }
+  for(const side of [-1,1])for(let i=0;i<5;i++){
+    const a=i*pi/5,b=(i+1)*pi/5,x=kx+side*.54;
+    tube([x+side*.23*Math.sin(a),.79,kz+.21*Math.cos(a)],[x+side*.23*Math.sin(b),.79,kz+.21*Math.cos(b)],.039,.039,copper,5);
+  }
+  for(let i=0;i<4;i++){
+    const x=kx+(i-1.5)*.21,z=kz+.35+(i%2)*.10;
+    tube([x,.292,z],[x+.026,.45+(i%2)*.09,z-.02],.09,.005,[.93,.40+.066*i,.11],6);
+  }
+  for(let i=0;i<3;i++)for(let j=0;j<5;j++){
+    const v=j*.135,x=kx+(i-1)*.21+.065*Math.sin(j*1.14+i),z=kz+.074*Math.cos(j+i);
+    cloud(x,1.03+v+i*.11,z,.037+j*.009,.085-j*.009,.043+j*.009,[.80,.79,.73].map(c=>c*(1-.043*(j%2))),7,4);
+  }
+  const cloth=[[.28,.40,.42],[.61,.42,.26],[.52,.29,.24],[.39,.43,.27],[.37,.32,.43],[.65,.52,.34]];
+  const skins=[[.66,.47,.32],[.57,.39,.28],[.73,.55,.41]];
+  function person(x,z,a,i,pose='stand'){
+    const seated=pose==='seated', walk=pose==='walk', h=seated?1.24:1.64, color=cloth[i%cloth.length], face=skins[i%3];
+    const P=(u,y,v)=>[x+u*Math.cos(a)+v*Math.sin(a),y,z-u*Math.sin(a)+v*Math.cos(a)];
+    for(const s of [-1,1]){
+      const front=seated?.32:walk?s*.23:0;
+      tube(P(s*.105,.08,front),P(s*.11,seated?.51:.68,seated?.21:0),.081,.115,color.map(v=>v*.78),8);
+      cloud(...P(s*.108,.07,front+.065),.094,.062,.151,ash,8,4);
+    }
+    tube(P(0,seated?.46:.40,0),P(0,h-.32,0),seated?.28:.23,.218,color,12);
+    tube(P(0,h-.39,0),P(0,h-.22,0),.066,.069,face,8);
+    cloud(...P(0,h-.13,.009),.132,.167,.126,face,10,6);
+    cloud(...P(0,h-.034,-.014),.143,.094,.135,i%2?[.64,.58,.43]:[.32,.27,.23],9,4);
+    for(const s of [-1,1]){
+      const shoulder=P(s*.18,h-.37,0), elbow=P(s*.27,h-.59,seated?.13:walk?s*.15:.11);
+      const handP=P(s*.16,h-(seated?.46:.73),seated?.31:walk?s*.20:.20);
+      tube(shoulder,elbow,.092,.068,color,8);tube(elbow,handP,.070,.054,color,8);
+      cloud(...handP,.065,.059,.064,face,8,4);
+    }
+  }
+  person(-5.44,.55,pi-.1,0);
+  // Low communal table, benches and bowls; these are illustrative props.
+  box(-1.62,.41,-.95,1.33,.52,.34,wood);
+  for(const x of [-1.48,1.16])for(const z of [-.77,.15])box(x,.01,z,x+.12,.43,z+.11,wood);
+  box(-1.38,.25,.52,1.24,.40,.84,wood);
+  box(-1.38,.25,-1.47,1.24,.40,-1.15,wood);
+  person(-.93,.69,pi,1,'seated');person(.57,.69,pi-.13,2,'seated');
+  person(-.63,-1.34,.05,3,'seated');person(1.01,-1.34,-.11,4,'seated');
+  for(const [x,z] of [[-.93,.11],[.56,.07],[-.64,-.65],[.98,-.66],[-.02,-.31]]){
+    tube([x,.515,z],[x,.602,z],.081,.151,[.60,.43,.28],12);
+    tube([x,.602,z],[x,.609,z],.123,.117,soup,14);
+  }
+  person(-.48,4.69,pi+.12,4,'walk');
+  person(1.70,6.05,pi-.17,5,'walk');
+  person(.72,7.83,pi+.10,2,'walk');
+
+
   try {
     const program=ctx.createProgram();
     function shader(type,src){
@@ -133,15 +255,16 @@
       ctx.attachShader(program,sh);
     }
     shader(ctx.VERTEX_SHADER,`
-      attribute vec3 p,c,n; attribute float m; uniform vec3 rightV,upV,nearV; uniform vec2 scaleV;
+      attribute vec3 p,c,n; attribute float m; uniform vec3 rightV,upV,nearV; uniform vec2 scaleV; uniform vec3 pivot;
       varying vec3 vp,vc,vn;varying float vm;
-      void main(){vec3 q=p-vec3(0.,2.65,-.72);gl_Position=vec4(dot(q,rightV)*scaleV.x,dot(q,upV)*scaleV.y,-dot(q,nearV)/34.,1.);vp=p;vc=c;vn=n;vm=m;}
+      void main(){vec3 q=p-pivot;gl_Position=vec4(dot(q,rightV)*scaleV.x,dot(q,upV)*scaleV.y,-dot(q,nearV)/34.,1.);vp=p;vc=c;vn=n;vm=m;}
     `);
     shader(ctx.FRAGMENT_SHADER,`
-      precision mediump float;
+      precision mediump float; uniform float cutY;
       varying vec3 vp,vc,vn; varying float vm;
       float hash(vec2 a){return fract(sin(dot(mod(a,41.),vec2(13.73,19.58)))*379.45);}
       void main(){
+        if(cutY>0. && vp.y>cutY) discard;
         vec3 outC=vc;
         if(vm>.5 && vm<1.5){
           vec2 pos=vec2(abs(vn.x)>.6?vp.z:vp.x,vp.y);
@@ -165,39 +288,56 @@
     if(!ctx.getProgramParameter(program,ctx.LINK_STATUS))throw new Error(ctx.getProgramInfoLog(program));
     ctx.useProgram(program);
     const buf=ctx.createBuffer();ctx.bindBuffer(ctx.ARRAY_BUFFER,buf);
-    ctx.bufferData(ctx.ARRAY_BUFFER,new Float32Array(mesh.concat(exterior)),ctx.STATIC_DRAW);
+    ctx.bufferData(ctx.ARRAY_BUFFER,new Float32Array(mesh.concat(exterior,atmosphere,civil,scene)),ctx.STATIC_DRAW);
     for(const [name,sz,offset] of [['p',3,0],['c',3,12],['m',1,24],['n',3,28]]){
       const i=ctx.getAttribLocation(program,name);ctx.enableVertexAttribArray(i);ctx.vertexAttribPointer(i,sz,ctx.FLOAT,false,40,offset);
     }
-    const [rightV,upV,nearV,scaleV]=['rightV','upV','nearV','scaleV'].map(k=>ctx.getUniformLocation(program,k));
+    const [rightV,upV,nearV,scaleV,pivot,cutY]=['rightV','upV','nearV','scaleV','pivot','cutY'].map(k=>ctx.getUniformLocation(program,k));
     ctx.enable(ctx.DEPTH_TEST);
-    let yaw=-.43,pitch=.31,zoom=1,plan=false, raf=0, drag=null;
+    let yaw=-.43,pitch=.31,zoom=1,mode='orbit', raf=0, drag=null;
     const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
     const presets=[...ui.querySelectorAll('[data-view]')];
-    const status=ui.querySelector('[role=status]');
+    const status=ui.querySelector('[role=status]'), photo=ui.querySelector('.imaret-fallback'), shade=ui.querySelector('.imaret-mode-label');
+    const [baseN,roofN,yardN,civilN,sceneN]=[mesh,exterior,atmosphere,civil,scene].map(arr=>arr.length/10);
     function draw(){
       raf=0;
       const area=cv.getBoundingClientRect(), ratio=Math.min(devicePixelRatio||1,2);
-      if(!area.width||!area.height)return;
+      if(mode==='photo'||!area.width||!area.height)return;
       const w=Math.round(area.width*ratio),h=Math.round(area.height*ratio);
       if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
       ctx.viewport(0,0,w,h);ctx.clearColor(0,0,0,0);ctx.clear(ctx.COLOR_BUFFER_BIT|ctx.DEPTH_BUFFER_BIT);
       const r=[Math.cos(yaw),0,-Math.sin(yaw)], n=[Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)];
       ctx.uniform3fv(rightV,r);ctx.uniform3fv(upV,cross(n,r));ctx.uniform3fv(nearV,n);
-      let sx=zoom/10.65, sy=sx*w/h;if(sy>.18*zoom){sy=.18*zoom;sx=sy*h/w;}
-      ctx.uniform2f(scaleV,sx,sy);ctx.drawArrays(ctx.TRIANGLES,0,(mesh.length+(plan?0:exterior.length))/10);
+      const yard=mode==='yard'||mode==='history', cut=mode==='history';
+      const focus=mode==='yard'?[0,1.67,3.50]:cut?[-2.25,.66,1.69]:[0,2.65,-.72];
+      const size=mode==='yard'?13.8:cut?11.6:10.65;
+      let sx=zoom/size, sy=sx*w/h;
+      const cap=(yard?.125:.18)*zoom;
+      if(sy>cap){sy=cap;sx=sy*h/w;}
+      ctx.uniform3fv(pivot,focus);ctx.uniform2f(scaleV,sx,sy);
+      ctx.uniform1f(cutY,cut?1.18:0);
+      ctx.drawArrays(ctx.TRIANGLES,0,baseN+((cut||mode==='plan')?0:roofN));
+      ctx.uniform1f(cutY,0);
+      if(yard)ctx.drawArrays(ctx.TRIANGLES,baseN+roofN,yardN+(cut?0:civilN));
+      if(cut)ctx.drawArrays(ctx.TRIANGLES,baseN+roofN+yardN+civilN,sceneN);
     }
     const update=()=>{if(!raf)raf=requestAnimationFrame(draw);};
     const setPressed=id=>presets.forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.view===id)));
     function view(id){
-      plan=id==='plan';zoom=1;
-      if(plan){yaw=0;pitch=pi/2;status.textContent='Çatılar gizlendi. T biçimindeki üç mekân yukarıdan görünüyor.';}
+      mode=id;zoom=1;
+      cv.hidden=id==='photo';photo.hidden=id!=='photo';
+      ui.querySelector('.imaret-zooms').hidden=id==='photo';
+      shade.textContent={yard:'FOTOĞRAFA DAYALI 3B YORUM',history:'TEMSİLÎ CANLANDIRMA',photo:'GERÇEK FOTOĞRAF',front:'3B / ÖN CEPHE',plan:'3B / ÜSTTEN PLAN',orbit:'3B / GENEL GÖRÜNÜM'}[id];
+      if(id==='plan'){yaw=0;pitch=pi/2;status.textContent='Çatılar gizlendi. T biçimindeki üç mekân yukarıdan görünüyor.';}
       else if(id==='front'){yaw=0;pitch=.09;status.textContent='Ön cephe. Taş kemerin gerisindeki orta mekâna bak.';}
-      else {yaw=-.43;pitch=.31;status.textContent='Üç kubbeyi görmek için modeli sürükle.';}
+      else if(id==='yard'){yaw=.35;pitch=.48;status.textContent='Taş yolu takip et. Avlunun hangi ayrıntılarını gerçek fotoğrafta da görüyorsun?';}
+      else if(id==='history'){yaw=-.46;pitch=.81;status.textContent='İçeriyi görebilmen için çatıyı ve üst duvarları kaldırdık. Kazan, sofra ve insanlar temsili.';}
+      else if(id==='photo'){status.textContent='Gümülcine, İmarethanenin avludan çekilmiş gerçek dış cephe fotoğrafı.';}
+      else {yaw=-.43;pitch=.31;status.textContent='Üç kubbeyi görmek için modeli sürükle veya ok tuşlarını kullan.';}
       setPressed(id);update();
     }
     function rotate(dx,dy){
-      if(plan){plan=false;pitch=.61;}
+      if(mode==='plan'){mode='orbit';pitch=.61;shade.textContent='3B / GENEL GÖRÜNÜM';status.textContent='Üç kubbeyi görmek için modeli sürükle veya ok tuşlarını kullan.';}
       yaw+=dx;pitch=clamp(pitch+dy,-.03,1.52);setPressed('');update();
     }
     presets.forEach(el=>el.addEventListener('click',()=>view(el.dataset.view)));
@@ -214,13 +354,13 @@
     cv.addEventListener('keydown',e=>{
       const d={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,.11],ArrowDown:[0,-.11]};
       if(d[e.key]){e.preventDefault();rotate(...d[e.key]);}
-      if(e.key==='Home'){e.preventDefault();view('orbit');}
+      if(e.key==='Home'){e.preventDefault();view('yard');}
     });
-    cv.addEventListener('webglcontextlost',e=>{e.preventDefault();cv.hidden=true;controls.hidden=true;ui.querySelector('.imaret-fallback').hidden=false;});
+    cv.addEventListener('webglcontextlost',e=>{e.preventDefault();cv.hidden=true;controls.hidden=true;photo.hidden=false;shade.textContent='GERÇEK FOTOĞRAF';});
     cv.addEventListener('webglcontextrestored',()=>{status.textContent='3B görünümü yeniden açmak için sayfayı yenile.';});
     cv.hidden=false;controls.hidden=false;ui.querySelector('.imaret-fallback').hidden=true;
     new ResizeObserver(update).observe(cv);
-    view('orbit');
+    view('yard');
   } catch(error) {
     console.warn('İmaret 3B görünümü açılamadı',error);
   }

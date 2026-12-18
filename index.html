@@ -2,7 +2,7 @@
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'self' 'unsafe-inline'; style-src 'self' file:; form-action 'none'; base-uri 'none'">
 <meta name="description" content="Batı Trakya lise öğrencileri için yapay zekâ atölyesi, proje sergisi ve sınıftan gelen sorular.">
-<link rel="stylesheet" href="./atolye.css?v=20261218-imaret-3b">
+<link rel="stylesheet" href="./atolye.css?v=20261218-imaret-avlu">
 <title>Yapay Zekâ Pusulası | Batı Trakya Lise Atölyesi</title></head><body><a class="skip" href="#icerik">İçeriğe geç</a>
 <header class="bar wrap"><a class="brand" href="./index.html"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 14L14 4M5 4H14V13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Batı Trakya<br><strong>Lise Atölyesi</strong></span></a>
 <nav aria-label="Ana menü"><a href="./index.html#sergi">Sergi</a><a href="./index.html#draft">Taslak yaz</a><a class="nav-highlight" href="./sorular.html">Sınıftan sorular</a></nav></header>
@@ -67,21 +67,25 @@
 <section class="section" id="yerler"><p class="eyebrow">03 / BURADAN BAK</p><h2>Gümülcine’ye iki bakış</h2><p>Bir fotoğrafta neyi görebilirsin? Neyi öğrenmek için başka bir kaynak gerekir?</p><div class="places"><figure class="place gumulcine-market"><a href="./assets/bt-gumulcine-carsi.webp" aria-label="Gümülcine çarşı fotoğrafını büyüt"><img src="./assets/bt-gumulcine-carsi.webp" width="1024" height="768" loading="lazy" alt="Gümülcine çarşısında iki sokağın kesiştiği yerde kiremit çatılı bina ve dükkânlar"></a><figcaption><strong>Gümülcine</strong><span>Çarşıdan bir görünüm</span></figcaption></figure><section class="place imaret-model" id="imaret-3b" aria-labelledby="imaret-3b-baslik">
 <div class="imaret-model-top"><p class="eyebrow">EK ATÖLYE ÖRNEĞİ / 3B</p><h3 id="imaret-3b-baslik">Gazi Evrenos Bey İmarethanesi</h3></div>
 <div class="imaret-stage">
-<canvas tabindex="0" aria-label="İmarethanenin döndürülebilir 3B modeli" aria-describedby="imaret-help" hidden></canvas>
-<figure class="imaret-fallback"><img loading="lazy" src="./assets/bt-imaret.webp" width="1280" height="838" alt="Gazi Evrenos Bey İmarethanesi’nin girişinden görünen taş kemer ve iç mekân"><figcaption>Girişin gerçek fotoğrafı. 3B görünüm açılamadığında bu fotoğraf gösterilir.</figcaption></figure>
+<p class="imaret-mode-label" aria-hidden="true">GERÇEK FOTOĞRAF</p>
+<canvas tabindex="0" aria-label="İmarethanenin, avlusunun ve yemek vakti sahnesinin döndürülebilir 3B modeli" aria-describedby="imaret-help" hidden></canvas>
+<figure class="imaret-fallback"><a href="./assets/bt-imaret-avlu.png" aria-label="İmarethane avlusunun gerçek fotoğrafını büyüt"><img loading="lazy" src="./assets/bt-imaret-avlu.png" width="387" height="516" alt="İmarethaneye çıkan taş yol, alçak avlu duvarları, ağaçlar ve kubbeli dış cephe"></a><figcaption>Gerçek fotoğraf · Avludan dış cephe</figcaption></figure>
 </div>
 <div class="imaret-controls" hidden>
 <div class="imaret-views" role="group" aria-label="Model açıları">
-<button type="button" data-view="orbit" aria-pressed="true">Genel görünüm</button>
+<button type="button" data-view="yard" aria-pressed="true">Avlu</button>
+<button type="button" data-view="history" aria-pressed="false">Yemek vakti</button>
+<button type="button" data-view="orbit" aria-pressed="false">Genel görünüm</button>
 <button type="button" data-view="front" aria-pressed="false">Ön cephe</button>
 <button type="button" data-view="plan" aria-pressed="false">T planı</button>
+<button type="button" data-view="photo" aria-pressed="false">Gerçek fotoğraf</button>
 </div>
 <div class="imaret-zooms" role="group" aria-label="Yakınlaştırma">
 <button type="button" data-zoom="-.18" aria-label="Uzaklaştır">−</button><button type="button" data-zoom=".18" aria-label="Yakınlaştır">+</button>
 </div>
 <p id="imaret-help" role="status">Üç kubbeyi görmek için modeli sürükle veya ok tuşlarını kullan.</p>
 </div>
-<p class="imaret-note">Fotoğraflar ve mimari plana dayalı yaklaşık 3B model. Ölçülü bir rölöve değildir; çatı ve duvar ayrıntıları sadeleştirilmiştir.</p>
+<p class="imaret-note">Yapı ve avlu, fotoğraflar ve mimari plana dayalı yaklaşık bir model. Yemek vakti sahnesi, imarethanenin işlevini anlatan bir canlandırma; kazan, sofra ve kişiler tarihî bir kayıttan alınmadı.</p>
 <details class="imaret-model-sources"><summary>Modelin kaynakları</summary><p><a href="https://mapping.apjan.co/item/the-evrenos-bey-imaret-of-komotini">Mimari plan ve cephe fotoğrafları</a> · <a href="https://culturalegnatia.culture.gov.gr/en/route-stops/komotini/">Yunanistan Kültür Bakanlığı</a></p></details>
 </section></div></section>
 <section class="section share"><div><p class="eyebrow">04 / İSTERSEN PAYLAŞ</p><h2>Taslağın sende kalsın.</h2><p>İstersen yalnızca sınıfta göster. GitHub’da paylaşmak istiyorsan önce öğretmeninle gözden geçir. GitHub’a gönderince metnin ve hesabın herkese açık olur. İsim, okul, iletişim bilgisi, fotoğraf veya ses paylaşma.</p></div><a class="secondary" href="https://github.com/OnourImpram/Bati-Trakya-Lise-Ogrencileri/issues/new?template=proje.yml">GitHub proje formu ↗</a></section>
@@ -131,4 +135,4 @@ document.querySelector("#save").addEventListener("click",()=>{
  setTimeout(()=>URL.revokeObjectURL(url),3000);
  statusText.textContent="İndirme isteği hazır. Dosyayı göremiyorsan üstteki metni seçip kopyala.";
 });
-</script><script src="./assets/imaret-3b.js" defer></script></body></html>
+</script><script src="./assets/imaret-3b.js?v=20261218-avlu" defer></script></body></html>
