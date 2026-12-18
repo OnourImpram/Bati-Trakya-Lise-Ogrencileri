@@ -152,3 +152,30 @@ h1,h2,h3{font-weight:600;letter-spacing:-.045em;text-wrap:balance}
 .imaret-elevation>a{display:block;background:#f8f6ef;border:1px solid var(--border);border-radius:3px}
 @media(max-width:720px){.exhibit-panel{grid-template-columns:minmax(0,1fr);min-height:0}.exhibit-document{max-width:510px}.exhibit-copy h3{font-size:clamp(31px,7vw,46px)}}
 @media(max-width:440px){.exhibit-nav{gap:5px}.exhibit-nav button{grid-template-columns:auto;gap:3px;padding:8px;align-content:start;min-height:54px}.exhibit-nav button>small{display:none}.exhibit-nav button>strong{font-size:.89rem}}
+
+/* Gazi Evrenos Bey İmarethanesi: gallery-sized architectural viewer */
+.imaret-model{min-width:0;align-self:start;overflow:hidden;border:1px solid #ccd5d1;border-radius:12px;background:#fcfdfc;color:#213b30;}
+.imaret-model [hidden]{display:none!important}
+.imaret-model-top{padding:1.25rem 1.25rem .8rem}
+.imaret-model-top .eyebrow{margin:0 0 .38rem}
+.imaret-model-top h3{font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.14;margin:0}
+.imaret-stage{overflow:hidden;background:radial-gradient(ellipse at 52% 47%,#faf9f6 10%,#e5ece9 100%);border-block:1px solid #d8dfdb}
+.imaret-stage canvas{display:block;width:100%;aspect-ratio:1.43;min-height:205px;touch-action:pan-y;cursor:grab}
+.imaret-stage canvas:active{cursor:grabbing}
+.imaret-stage canvas:focus-visible{outline:3px solid #974429;outline-offset:-4px}
+.imaret-fallback{margin:0}
+.imaret-fallback img{width:100%;height:auto;display:block}
+.imaret-fallback figcaption{display:block;padding:.5rem 1rem;font-size:.84rem}
+.imaret-controls{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.48rem;padding:.85rem 1.05rem 0}
+.imaret-views,.imaret-zooms{display:flex;flex-wrap:wrap;gap:.32rem}
+.imaret-controls button{border:1px solid #a4b5ad;border-radius:5px;font:inherit;font-size:.81rem;color:#213b30;background:#fff;min-height:44px;padding:.36rem .56rem;cursor:pointer}
+.imaret-controls button[aria-pressed=true]{background:#243f33;color:#fff;border-color:#243f33}
+.imaret-zooms button{min-width:44px;font-size:1rem}
+.imaret-controls button:hover{border-color:#974429}
+.imaret-controls button:focus-visible{outline:2px solid #974429;outline-offset:2px}
+#imaret-help,.imaret-note,.imaret-model-sources{font-size:.84rem;line-height:1.45}
+#imaret-help{flex-basis:100%;margin:.17rem 0 0}
+.imaret-note{margin:.65rem 1.05rem 0;color:#4c5b55}
+.imaret-model-sources{margin:.55rem 1.05rem 1rem}
+.imaret-model-sources summary{cursor:pointer}
+.imaret-model-sources p{margin:.4rem 0 0}
