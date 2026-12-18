@@ -104,3 +104,9 @@ h1,h2,h3{font-weight:600;letter-spacing:-.045em;text-wrap:balance}
 .imaret-photo:first-child .imaret-full{aspect-ratio:3/4}
 .imaret-photo:nth-child(2) .imaret-full{aspect-ratio:1280/838}
 @media(max-width:520px){.imaret-photos{grid-template-columns:minmax(0,1fr)}.imaret-photo:nth-child(2){width:78%}}
+
+.source-reveal{margin-top:17px;border-top:1px solid var(--border);padding-top:12px}
+.source-reveal summary,.photo-credits summary{color:var(--ink);cursor:pointer;font-weight:700;width:fit-content}
+.source-reveal p{margin:.65em 0;max-width:62ch}
+.photo-credits{border-top:1px solid var(--border);padding:12px 0 15px;color:var(--muted);font-size:.82rem}
+.photo-credits p{margin:5px 0 0}
