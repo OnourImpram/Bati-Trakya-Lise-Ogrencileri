@@ -110,3 +110,45 @@ h1,h2,h3{font-weight:600;letter-spacing:-.045em;text-wrap:balance}
 .source-reveal p{margin:.65em 0;max-width:62ch}
 .photo-credits{border-top:1px solid var(--border);padding:12px 0 15px;color:var(--muted);font-size:.82rem}
 .photo-credits p{margin:5px 0 0}
+
+/* Three exhibit treatments: archival print, noticeboard, and a working example. */
+.exhibit-intro>p:last-child{margin:10px 0 24px}
+.exhibit-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:13px}
+.exhibit-nav button{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1px 10px;min-width:0;text-align:left;background:var(--light);padding:10px 14px;border:1px solid var(--border);box-shadow:none}
+.exhibit-nav button>span{font:700 .72rem/1.3 var(--sans);letter-spacing:.08em}
+.exhibit-nav button>strong{font-size:1rem;line-height:1.2}
+.exhibit-nav button>small{grid-column:2;font-size:.73rem;font-weight:520;line-height:1.35}
+.exhibit-nav button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--light)}
+.exhibit-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:clamp(18px,4vw,52px);padding:clamp(17px,3.8vw,48px);border:1px solid var(--border);border-radius:4px;background:var(--light);min-height:330px;box-shadow:0 12px 25px #203c3010}
+.exhibit-panel>*,.exhibit-copy{min-width:0}
+.exhibit-history{--exhibit-color:#873929;border-top:4px solid #873929}
+.exhibit-board{--exhibit-color:#46562a;border-top:4px solid #647442;background:#f5f7ef}
+.exhibit-software{--exhibit-color:#254e69;border-top:4px solid #345d77;background:#f3f7fa}
+.exhibit-tag{font-size:.75rem;font-weight:800;letter-spacing:.115em;color:var(--exhibit-color);margin:0 0 7px}
+.exhibit-copy h3{font-size:clamp(31px,4vw,56px);text-wrap:balance;margin:0 0 16px}
+.exhibit-copy>p:not(.exhibit-tag){margin:0 0 15px;max-width:56ch}
+.exhibit-copy .exhibit-question{margin-bottom:0!important;padding:10px 12px;border-left:2px solid var(--exhibit-color);background:#ffffffa8;color:var(--ink);font-size:.94rem}
+.exhibit-document{padding:8px;background:#f2ebe0;border:1px solid #d9cbba;border-radius:3px}
+.exhibit-document img,.imaret-elevation img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+.exhibit-document figcaption{display:flex;gap:5px 12px;flex-wrap:wrap;margin:7px 2px 0;color:#594439;font-size:.81rem}
+.exhibit-document figcaption span{font-size:.69rem;font-weight:800;letter-spacing:.08em}
+.exhibit-notice{padding:clamp(14px,2.7vw,30px);background:#edf0dd;border:1px solid #c2caa7;border-radius:4px}
+.notice-label,.demo-top{display:flex;justify-content:space-between;gap:7px 12px;flex-wrap:wrap;font-size:.72rem;letter-spacing:.09em;font-weight:800;margin:0 0 14px}
+.notice-label span{color:#46562a}
+.notice-lines{display:grid;gap:10px}
+.notice-lines>div{padding:11px 12px;background:#fbf9ef;border-left:3px solid #99503c}
+.notice-lines>div+div{border-color:#657845;background:#fcfdf9}
+.notice-lines span{font-size:.68rem;letter-spacing:.08em;font-weight:780;color:#485631}
+.notice-lines p,.notice-foot{margin:5px 0 0}
+.notice-foot{margin-top:12px;font-size:.81rem;color:#47562f}
+.exhibit-demo{padding:clamp(15px,2.7vw,28px);border-radius:4px;background:#203742;color:#f6f8f8}
+.demo-top{color:#bfe0ee;border-bottom:1px solid #6d8997;padding-bottom:11px}
+#demo-question{font-weight:700;margin:0 0 12px}
+#demo-hint{border:1px solid #849ea9;border-radius:3px;padding:8px 10px;background:#294653}
+#demo-hint summary{cursor:pointer;width:fit-content;color:#f6f8f8;font-weight:700}
+#demo-hint summary:focus-visible,#demo-next:focus-visible{outline-color:#f6d8a2}
+#demo-hint p{margin:7px 0 1px;color:#f0f6f6;font-size:.9rem}
+#demo-next{margin-top:12px;background:#f0f7f8;color:#183943;border-color:#f0f7f8;font-size:.86rem;min-height:42px}
+.imaret-elevation>a{display:block;background:#f8f6ef;border:1px solid var(--border);border-radius:3px}
+@media(max-width:720px){.exhibit-panel{grid-template-columns:minmax(0,1fr);min-height:0}.exhibit-document{max-width:510px}.exhibit-copy h3{font-size:clamp(31px,7vw,46px)}}
+@media(max-width:440px){.exhibit-nav{gap:5px}.exhibit-nav button{grid-template-columns:auto;gap:3px;padding:8px;align-content:start;min-height:54px}.exhibit-nav button>small{display:none}.exhibit-nav button>strong{font-size:.89rem}}

@@ -2,7 +2,7 @@
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'unsafe-inline'; style-src 'self' file:; form-action 'none'; base-uri 'none'">
 <meta name="description" content="Batı Trakya lise öğrencileri için yapay zekâ atölyesi, proje sergisi ve sınıftan gelen sorular.">
-<link rel="stylesheet" href="./atolye.css?v=20261218-imaret-tarih">
+<link rel="stylesheet" href="./atolye.css?v=20261218-uc-ornek">
 <title>Yapay Zekâ Pusulası | Batı Trakya Lise Atölyesi</title></head><body><a class="skip" href="#icerik">İçeriğe geç</a>
 <header class="bar wrap"><a class="brand" href="./index.html"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 14L14 4M5 4H14V13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Batı Trakya<br><strong>Lise Atölyesi</strong></span></a>
 <nav aria-label="Ana menü"><a href="./index.html#sergi">Sergi</a><a href="./index.html#draft">Taslak yaz</a><a class="nav-highlight" href="./sorular.html">Sınıftan sorular</a></nav></header>
@@ -18,25 +18,39 @@
   </div>
 </figure>
 </section>
-<section class="section" id="sergi"><div class="intro"><p class="eyebrow">01 / SERGİ</p><h2>İlk denemeler</h2><p>Üç örnekten birini seç. En alttaki soruyu sen olsan nasıl yanıtlardın?</p></div>
-<div class="samples" role="group" aria-label="Örnek projeler"><button type="button" aria-pressed="true">01 · Tarih</button><button type="button" aria-pressed="false">02 · Pano</button><button type="button" aria-pressed="false">03 · Yazılım</button></div>
-<article class="sample" aria-live="polite">
-<div class="sample-visual">
-<figure id="sample-photo" class="sample-photo"><img src="./assets/bt-imaret.webp" width="1280" height="838" alt="Gümülcine’deki taş yapının kemerli girişi ve arkasındaki tuğla duvar" loading="lazy"><figcaption>Gümülcine · Kemerli giriş</figcaption></figure>
-<svg id="sample-art" class="art-hidden" aria-hidden="true" viewBox="0 0 300 210" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round">
-<g class="art-hidden"><path d="M57 67L24 12M47 189h25M228 189h25"/><rect x="20" y="49" width="260" height="130" rx="15" fill="#cb5772"/><circle cx="97" cy="115" r="45" fill="#fff"/><path d="M74 96h46M69 115h56M74 134h46M167 78h85v21h-85z" fill="#b1a0ec"/><circle cx="184" cy="136" r="16" fill="#fff"/><circle cx="232" cy="136" r="16" fill="#fff"/></g>
-<g class="art-hidden"><rect x="24" y="23" width="252" height="165" rx="11" fill="#fff"/><path d="M24 60h252M43 43h10M63 43h10M83 43h10M108 90l-37 31 37 31M192 90l37 31-37 31" stroke-width="8"/><path d="M165 82l-30 78" stroke="#972347" stroke-width="11"/></g>
-</svg></div>
-<div><small id="category">ATÖLYE ÖRNEĞİ 01</small><h2 id="title">Bir bina, üç hayat</h2>
-<p id="example">Bu taş yapıya bak. Yüzyıllar boyunca burada çok farklı işler yapılmış. Sence Osmanlı döneminde ne işe yarıyordu? Şimdi ne olabilir? Cevabı açmadan önce fotoğraftan iki ipucu seç.</p>
-<b id="question">Fotoğrafta gördüğün şeyle tahmin ettiğin şeyi nasıl ayırırsın?</b>
-<details id="tarih-kaynak" class="source-reveal">
+<section class="section exhibit" id="sergi" aria-labelledby="sergi-baslik">
+  <header class="exhibit-intro"><p class="eyebrow">01 / SERGİ</p><h2 id="sergi-baslik">İlk denemeler</h2><p>Fotoğraftan ipucu çıkar, bir duyuruyu düzelt ya da bir yazılımı dene.</p></header>
+  <div class="exhibit-nav" role="group" aria-label="Atölye örnekleri">
+    <button type="button" data-exhibit="ornek-tarih" aria-controls="ornek-tarih" aria-pressed="true"><span>01</span><strong>Tarih</strong><small>Bir yapının izini sür</small></button>
+    <button type="button" data-exhibit="ornek-pano" aria-controls="ornek-pano" aria-pressed="false"><span>02</span><strong>Pano</strong><small>Bir duyuruyu düzelt</small></button>
+    <button type="button" data-exhibit="ornek-yazilim" aria-controls="ornek-yazilim" aria-pressed="false"><span>03</span><strong>Yazılım</strong><small>Bir ipucunu test et</small></button>
+  </div>
+  <article class="exhibit-panel exhibit-history" id="ornek-tarih" aria-labelledby="baslik-tarih">
+    <figure class="exhibit-document"><img src="./assets/bt-imaret.webp" width="1280" height="838" alt="Gümülcine İmareti’nin taş kemerli girişi ve kemerin arkasındaki tuğla duvar" loading="lazy"><figcaption><span>FOTOĞRAF</span> Gümülcine · Kemerli giriş</figcaption></figure>
+    <div class="exhibit-copy"><p class="exhibit-tag">01 / GÖZLEM VE KAYNAK</p><h3 id="baslik-tarih">Bir bina, üç hayat</h3><p>Bu taş yapıya bak. Sence Osmanlı döneminde ne işe yarıyordu? Bugün ne olabilir? Cevabı açmadan önce fotoğraftan iki ipucu seç.</p><p class="exhibit-question"><strong>Sana soru:</strong> Hangisi fotoğrafta gördüğün bir ayrıntı, hangisi tahminin?</p><details id="tarih-kaynak" class="source-reveal">
 <summary>Geçmişini aç</summary>
 <p>Osmanlı döneminde bir imaretti, yani bir yardım yapısıydı. 20. yüzyılda bu yapı topluluğunda şehrin elektrik aydınlatma tesisi çalıştı. Bugün tarihî imaret, Gümülcine Kilise Müzesi’ne ev sahipliği yapıyor.</p>
 <p><strong>Sürpriz:</strong> Aynı yapı topluluğundaki küçük mescit de 1923’te buz fabrikası ve soğuk depoya çevrilmiş. Bu ayrıntıyı fotoğrafta bulabilir miydin?</p>
 <p><a href="https://culturalegnatia.culture.gov.gr/en/route-stops/komotini/">Yunanistan Kültür Bakanlığı</a> · <a href="https://ruralgreece.gr/en/route/thriskeftiki-diadromi-thrakis/3/">Rural Greece</a></p>
 </details></div>
-</article></section>
+  </article>
+  <article class="exhibit-panel exhibit-board" id="ornek-pano" aria-labelledby="baslik-pano" hidden>
+    <div class="exhibit-notice" aria-label="Örnek duyurunun iki versiyonu">
+      <p class="notice-label">SINIF PANOSU <span>ÖRNEK DUYURU</span></p>
+      <div class="notice-lines"><div><span>01 · İLK TASLAK</span><p>Atölye çarşamba günü yapılacak.</p></div><div><span>02 · DÜZELTİLMİŞ</span><p>Çarşamba önerildi. Atölyenin günü henüz kesinleşmedi.</p></div></div>
+      <p class="notice-foot">Değişen şey tarih değil, kesinlik.</p>
+    </div>
+    <div class="exhibit-copy"><p class="exhibit-tag">02 / YAZI VE KESİNLİK</p><h3 id="baslik-pano">Sınıf panosu</h3><p>Bir etkinlik duyurusunu kısalttım. Notları yeniden okuyunca önerilen günü kesinmiş gibi yazdığımı gördüm. İkinci metinde yalnızca bu kısmı düzelttim.</p><p class="exhibit-question"><strong>Sana soru:</strong> Arkadaşın ilk duyuruya güvenip plan yaparsa ne olur?</p></div>
+  </article>
+  <article class="exhibit-panel exhibit-software" id="ornek-yazilim" aria-labelledby="baslik-yazilim" hidden>
+    <div class="exhibit-demo"><p class="demo-top"><span>ÇALIŞAN ÖRNEK</span><span id="demo-count">01 / 02</span></p>
+      <p id="demo-question" aria-live="polite">Bir fotoğraf, bir binanın yaşını söyleyebilir mi?</p>
+      <details id="demo-hint"><summary>İpucunu aç</summary><p id="demo-hint-text">Fotoğrafta bir tarih yazıyor mu? Yazıyorsa bu tarih neye ait olabilir?</p></details>
+      <button type="button" id="demo-next">Sonraki soruya geç <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="exhibit-copy"><p class="exhibit-tag">03 / YAZILIM VE TEST</p><h3 id="baslik-yazilim">Önce bir ipucu</h3><p>İpucunu aç, sonra diğer soruya geç. İlk sürümde eski ipucu ekranda kalıyordu. Şimdi soru değiştiğinde ipucu kapanıyor.</p><p class="exhibit-question"><strong>Sana soru:</strong> İlk soruya geri dönünce ipucu açık mı kalmalı, kapalı mı?</p></div>
+  </article>
+</section>
 <section class="section draft" id="draft">
 <p class="eyebrow">02 / ATÖLYE</p><h2>Benim projem</h2>
 <p>Ad, okul, iletişim bilgisi, kullanıcı adı veya özel konum yazma. Yazdıkların bu sekmeden dışarı gitmez ve otomatik kaydedilmez. Sekmeyi kapatmadan önce metnini indir.</p>
@@ -50,28 +64,32 @@
 <div class="row"><button id="show">Metnimi gör</button><button id="save" class="action">Taslağı indir</button></div>
 <p role="status" id="status"></p>
 </section>
-<section class="section" id="yerler"><p class="eyebrow">03 / BURADAN BAK</p><h2>Gümülcine’ye iki bakış</h2><p>Bir fotoğrafta neyi görebilirsin? Neyi öğrenmek için başka bir kaynak gerekir?</p><div class="places"><figure class="place gumulcine-market"><a href="./assets/bt-gumulcine-carsi.webp" aria-label="Gümülcine çarşı fotoğrafını büyüt"><img src="./assets/bt-gumulcine-carsi.webp" width="1024" height="768" loading="lazy" alt="Gümülcine çarşısında iki sokağın kesiştiği yerde kiremit çatılı bina ve dükkânlar"></a><figcaption><strong>Gümülcine</strong><span>Çarşıdan bir görünüm</span></figcaption></figure><figure class="place"><img src="./assets/bt-imaret.webp" width="1280" height="838" alt="Gazi Evrenos Bey İmareti’nin kemerli girişi" loading="lazy"><figcaption><strong>Gümülcine İmareti</strong><span>Taş, tuğla ve kemerler</span></figcaption></figure></div></section>
+<section class="section" id="yerler"><p class="eyebrow">03 / BURADAN BAK</p><h2>Gümülcine’ye iki bakış</h2><p>Bir fotoğrafta neyi görebilirsin? Neyi öğrenmek için başka bir kaynak gerekir?</p><div class="places"><figure class="place gumulcine-market"><a href="./assets/bt-gumulcine-carsi.webp" aria-label="Gümülcine çarşı fotoğrafını büyüt"><img src="./assets/bt-gumulcine-carsi.webp" width="1024" height="768" loading="lazy" alt="Gümülcine çarşısında iki sokağın kesiştiği yerde kiremit çatılı bina ve dükkânlar"></a><figcaption><strong>Gümülcine</strong><span>Çarşıdan bir görünüm</span></figcaption></figure><figure class="place imaret-elevation"><a href="./assets/bt-imaret-on-cephe.svg" aria-label="İmaretin ön cephe çizimini büyüt"><img src="./assets/bt-imaret-on-cephe.svg" width="960" height="720" alt="Gümülcine İmareti’nin büyük taş kemerini, içteki tuğla kemerleri ve pencereleri gösteren karşıdan mimari çizim" loading="lazy"></a><figcaption><strong>Gümülcine İmareti</strong><span>Ön cephe · Fotoğrafa dayalı yorum çizimi</span></figcaption></figure></div></section>
 <section class="section share"><div><p class="eyebrow">04 / İSTERSEN PAYLAŞ</p><h2>Taslağın sende kalsın.</h2><p>İstersen yalnızca sınıfta göster. GitHub’da paylaşmak istiyorsan önce öğretmeninle gözden geçir. GitHub’a gönderince metnin ve hesabın herkese açık olur. İsim, okul, iletişim bilgisi, fotoğraf veya ses paylaşma.</p></div><a class="secondary" href="https://github.com/OnourImpram/Bati-Trakya-Lise-Ogrencileri/issues/new?template=proje.yml">GitHub proje formu ↗</a></section>
 <details class="photo-credits"><summary>Fotoğraf kaynakları</summary><p>İmaretin kemerli giriş fotoğrafı: <a href="https://commons.wikimedia.org/wiki/File:20120105_exterior_Imaret_Komotini_Western_Thrace_Greece_3.jpg">Ggia, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Web için yeniden boyutlandırıldı ve WebP biçimine dönüştürüldü.</p></details>
 </main><footer class="wrap footer"><p><strong>Yapay Zekâ Pusulası</strong><br>Batı Trakya’dan Geleceğe</p><p>18 Aralık 2026 · Gümülcine<br><a href="https://github.com/OnourImpram/Bati-Trakya-Lise-Ogrencileri">Projenin GitHub deposu</a></p></footer><script>
 "use strict";
-const samples = [
- [document.querySelector("#title").textContent,document.querySelector("#example").textContent,document.querySelector("#question").textContent],
- ["Sınıf panosu","Bir etkinlik duyurusunu kısalttım. İki notu karşılaştırınca öneri aşamasındaki bir tarihi kesinmiş gibi söylediğimi fark ettim. İlk cümleyi değiştirdim.","Okuyanın yanlış anlayabileceği bir yer kaldı mı?"],
- ["Önce bir ipucu","Soruya hemen cevap vermeyen bir sayfa yaptım. İlk denemede yeni soruya geçince eski ipucu ekranda kalıyordu. Her değişimde ipucunu gizledim.","Bir önceki soruya dönünce ne olmalı?"]
-];
-const buttons = document.querySelectorAll(".samples button");
-buttons.forEach((button,i)=>button.addEventListener("click",()=>{
- buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
- document.querySelector("#sample-photo").hidden=i!==0;
- const sourceReveal=document.querySelector("#tarih-kaynak");
- sourceReveal.hidden=i!==0;
- if(i!==0)sourceReveal.open=false;
- document.querySelector("#sample-art").classList.toggle("art-hidden",i===0);
- document.querySelectorAll("#sample-art g").forEach((g,j)=>g.classList.toggle("art-hidden",i!==j+1));
- document.querySelector("#category").textContent="ATÖLYE ÖRNEĞİ 0"+(i+1);
- ["title","example","question"].forEach((key,j)=>document.getElementById(key).textContent=samples[i][j]);
+const exhibitButtons=[...document.querySelectorAll("[data-exhibit]")];
+const exhibitPanels=exhibitButtons.map(b=>document.getElementById(b.dataset.exhibit));
+exhibitButtons.forEach((button,i)=>button.addEventListener("click",()=>{
+  exhibitButtons.forEach((b,j)=>b.setAttribute("aria-pressed",String(j===i)));
+  exhibitPanels.forEach((panel,j)=>{
+    panel.hidden=j!==i;
+    if(panel.hidden)panel.querySelectorAll("details[open]").forEach(d=>d.open=false);
+  });
 }));
+const demoQuestions=[
+  ["Bir fotoğraf, bir binanın yaşını söyleyebilir mi?","Fotoğrafta bir tarih yazıyor mu? Yazıyorsa bu tarih neye ait olabilir?"],
+  ["Prova günü notta önerilmiş. Bunu kesin tarih diye yazabilir miyiz?","Bir öneriyi onaylanmış karardan ayıran ifadeyi ara."]
+];
+let demoIndex=0;
+document.getElementById("demo-next").addEventListener("click",()=>{
+  demoIndex=(demoIndex+1)%demoQuestions.length;
+  document.getElementById("demo-hint").open=false;
+  document.getElementById("demo-count").textContent="0"+(demoIndex+1)+" / 02";
+  document.getElementById("demo-question").textContent=demoQuestions[demoIndex][0];
+  document.getElementById("demo-hint-text").textContent=demoQuestions[demoIndex][1];
+});
 const fields = [...document.querySelectorAll("textarea")];
 const statusText = document.querySelector("#status");
 const preview = document.querySelector("#preview");
