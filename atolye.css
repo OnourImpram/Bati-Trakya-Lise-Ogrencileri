@@ -94,3 +94,13 @@ h1,h2,h3{font-weight:600;letter-spacing:-.045em;text-wrap:balance}
 .tower-full{display:grid;place-items:center;width:100%;height:clamp(248px,32vw,368px);background:var(--warm);border-radius:2px}
 .tower-photo .tower-full img{width:100%;height:100%;min-height:0;aspect-ratio:auto;object-fit:contain;border-radius:2px}
 @media(max-width:485px){.tower-full{height:min(400px,96vw)}}
+
+/* Gümülcine çarşı kartı: fotoğrafı orijinal oranıyla göster. */
+.gumulcine-market img{aspect-ratio:4/3;object-fit:contain;background:var(--warm)}
+.gumulcine-market>a{display:block;border-radius:3px}
+
+/* Avlu fotoğrafı ana kare, kemerli giriş tamamlayıcı kare. */
+.imaret-photos{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:center}
+.imaret-photo:first-child .imaret-full{aspect-ratio:3/4}
+.imaret-photo:nth-child(2) .imaret-full{aspect-ratio:1280/838}
+@media(max-width:520px){.imaret-photos{grid-template-columns:minmax(0,1fr)}.imaret-photo:nth-child(2){width:78%}}
