@@ -42,3 +42,33 @@ textarea{display:block;margin:5px 0 10px;width:100%;min-height:106px;padding:11p
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .art-hidden{display:none}
+
+/* Rodop yeşili, taş ve tuğla: aynı palet, iki ayrı okuma alanı. */
+:root{--paper:#f6f0e5;--ink:#203c30;--text:#293a32;--muted:#45594d;--accent:#883b28;--border:#b8b0a0;--warm:#eae2d3;--light:#fffaf1;--serif:Georgia,"Noto Serif",serif;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+body{background:linear-gradient(160deg,#f8f1e5 0%,var(--paper) 47%,#e5e9dc 100%)}
+.bar{border-bottom:2px solid var(--ink)}
+.mark{background:var(--ink);box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--ink)}
+h1,h2,h3{font-weight:600;letter-spacing:-.045em;text-wrap:balance}
+.cover,.notebook-photo{background:var(--light);border:1px solid var(--border);padding:clamp(7px,1.2vw,13px);border-radius:3px;min-width:0;box-shadow:0 11px 24px #203c3017}
+.cover img{aspect-ratio:1280/838;object-fit:cover;object-position:center}
+.cover figcaption,.notebook-photo figcaption{padding:9px 2px 2px;color:var(--ink);font-weight:700}
+.cover b{color:var(--accent)}
+.cover small,.notebook-photo small,.sample-photo small{font-weight:500;font-size:.76rem}
+.sample{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);background:var(--light);border-left:4px solid var(--accent);min-height:330px}
+.sample-visual{min-width:0}
+.sample svg.art-hidden,[hidden]{display:none!important}
+.sample-photo img,.notebook-photo img{display:block;width:100%;height:auto}
+.sample-photo img{max-height:365px;object-fit:contain;background:var(--warm);border-radius:2px}
+.sample-photo figcaption{color:var(--muted);font-size:.86rem;line-height:1.35;padding-top:8px}
+.place img{aspect-ratio:3/2;object-fit:cover}
+.fieldbook{background:linear-gradient(145deg,#e6ebdf 0%,#f6f0e5 62%,#ede3d3 100%)}
+.questions-hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.85fr);align-items:center;gap:clamp(22px,5vw,70px)}
+.questions h1{font-size:clamp(36px,4.65vw,68px)}
+.questions .lead{margin-bottom:0}
+.notebook-photo img{aspect-ratio:3/2;object-fit:cover}
+.notebook-photo figcaption{font-size:.87rem}
+.notebook-photo small{display:block;margin-top:3px}
+#sinif-sorulari{padding:clamp(18px,3vw,38px);background:var(--light);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:2px}
+.fieldbook .empty{margin-bottom:0;background:#eee8dc;color:var(--text)}
+@media(max-width:780px){.questions-hero{grid-template-columns:1fr}.notebook-photo{max-width:500px}}
+@media(max-width:600px){.sample{grid-template-columns:1fr;min-height:0}.sample-photo img{max-height:260px}.sample svg{height:118px}.questions h1{font-size:clamp(33px,7.5vw,48px);overflow-wrap:break-word}}
