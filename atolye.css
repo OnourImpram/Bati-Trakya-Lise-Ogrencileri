@@ -1,4 +1,4 @@
-:root{color-scheme:light;--paper:#f7f4ea;--ink:#23382b;--text:#293d2f;--muted:#4b5b4b;--accent:#96401e;--border:#b9bdab;--warm:#ecebdb;--light:#fffdf6;--serif:Georgia,Cambria,serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+:root{color-scheme:light;--paper:#f6f7f8;--ink:#23382b;--text:#293d2f;--muted:#4b5b4b;--accent:#96401e;--border:#b9bdab;--warm:#edf0f2;--light:#fcfdfe;--serif:Georgia,Cambria,serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--text);font:17px/1.6 var(--sans)}
@@ -43,9 +43,17 @@ textarea{display:block;margin:5px 0 10px;width:100%;min-height:106px;padding:11p
 
 .art-hidden{display:none}
 
-/* Rodop yeşili, taş ve tuğla: aynı palet, iki ayrı okuma alanı. */
-:root{--paper:#f6f0e5;--ink:#203c30;--text:#293a32;--muted:#45594d;--accent:#883b28;--border:#b8b0a0;--warm:#eae2d3;--light:#fffaf1;--serif:Georgia,"Noto Serif",serif;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
-body{background:linear-gradient(160deg,#f8f1e5 0%,var(--paper) 47%,#e5e9dc 100%)}
+/* Mermer zemin; başlıklarda Rodop yeşili, vurgularda tuğla tonu. */
+:root{--paper:#f6f7f8;--ink:#203c30;--text:#293a32;--muted:#45554e;--accent:#883b28;--border:#c5cbd1;--warm:#edf0f2;--light:#fcfdfe;--serif:Georgia,"Noto Serif",serif;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+/* Mneme’nin Pentelik mermerinden esinlenen soğuk beyaz taş. */
+body,.fieldbook{
+  background-color:var(--paper);
+  background-image:url("./assets/mermer-dokusu.svg"),
+    radial-gradient(ellipse at 48% 0%,#fff 0%,#fbfcfd 32%,transparent 68%),
+    linear-gradient(155deg,#f8f9fa 5%,#eef1f4 100%);
+  background-size:840px 840px,100% 840px,100% 100%;
+  background-repeat:repeat,no-repeat,no-repeat;
+}
 .bar{border-bottom:2px solid var(--ink)}
 .mark{background:var(--ink);box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--ink)}
 h1,h2,h3{font-weight:600;letter-spacing:-.045em;text-wrap:balance}
@@ -61,7 +69,6 @@ h1,h2,h3{font-weight:600;letter-spacing:-.045em;text-wrap:balance}
 .sample-photo img{max-height:365px;object-fit:contain;background:var(--warm);border-radius:2px}
 .sample-photo figcaption{color:var(--muted);font-size:.86rem;line-height:1.35;padding-top:8px}
 .place img{aspect-ratio:3/2;object-fit:cover}
-.fieldbook{background:linear-gradient(145deg,#e6ebdf 0%,#f6f0e5 62%,#ede3d3 100%)}
 .questions-hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.85fr);align-items:center;gap:clamp(22px,5vw,70px)}
 .questions h1{font-size:clamp(36px,4.65vw,68px)}
 .questions .lead{margin-bottom:0}
@@ -69,6 +76,6 @@ h1,h2,h3{font-weight:600;letter-spacing:-.045em;text-wrap:balance}
 .notebook-photo figcaption{font-size:.87rem}
 .notebook-photo small{display:block;margin-top:3px}
 #sinif-sorulari{padding:clamp(18px,3vw,38px);background:var(--light);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:2px}
-.fieldbook .empty{margin-bottom:0;background:#eee8dc;color:var(--text)}
+.fieldbook .empty{margin-bottom:0;background:var(--warm);color:var(--text)}
 @media(max-width:780px){.questions-hero{grid-template-columns:1fr}.notebook-photo{max-width:500px}}
 @media(max-width:600px){.sample{grid-template-columns:1fr;min-height:0}.sample-photo img{max-height:260px}.sample svg{height:118px}.questions h1{font-size:clamp(33px,7.5vw,48px);overflow-wrap:break-word}}

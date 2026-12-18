@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="840" viewBox="0 0 840 840">
+  <!-- Cool, low-contrast stone grain; separate decorative texture, no external requests. -->
+  <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".008 .021" numOctaves="4" seed="17" stitchTiles="stitch"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 .33  0 0 0 0 .39  0 0 0 0 .49  .25 .29 .27 0 -.285"/>
+  </filter>
+  <path d="M0 0h840v840H0z" filter="url(#grain)" opacity=".55"/>
+  <g fill="none" stroke="#697d95" stroke-linecap="round">
+    <path d="M-26 532c104-17 162-48 228-116s146-89 222-103c99-19 147-78 192-136S721 62 866 66" stroke-width="1.55" opacity=".072"/>
+    <path d="M96 840c122-89 225-108 317-133 116-31 174-101 231-168s109-96 196-109" stroke-width="1.45" opacity=".062"/>
+    <path d="M280 359c63-33 101-71 119-111 24-52 53-69 102-88M562 630c68-32 134-38 196-80" stroke-width=".85" opacity=".067"/>
+  </g>
+</svg>
